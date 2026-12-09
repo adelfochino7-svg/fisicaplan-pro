@@ -1,0 +1,2001 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FisicaPlan Pro — Planeador Oficial · Instituto Emiliano Zapata</title>
+
+  <!-- Tipografías modernas -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+            display: ['Plus Jakarta Sans', 'Inter', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <style>
+    body { font-family: 'Inter', system-ui, -apple-system, sans-serif; }
+    h1, h2, h3, .font-display { font-family: 'Plus Jakarta Sans', 'Inter', sans-serif; }
+
+    /* Scrollbar sutil */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.45); border-radius: 9999px; }
+
+    /* Estilos de documento oficial (Vista previa e impresión) */
+    .official-doc {
+      font-family: Arial, Helvetica, sans-serif;
+      color: #000000;
+      background: #ffffff;
+    }
+    .official-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 10.5px;
+      line-height: 1.3;
+    }
+    .official-table th,
+    .official-table td {
+      border: 1px solid #1e293b;
+      padding: 5px 6px;
+      vertical-align: top;
+    }
+    .official-table th {
+      background-color: #e2e8f0;
+      font-weight: 700;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .official-label {
+      background-color: #f1f5f9;
+      font-weight: 700;
+    }
+
+    @page {
+      size: letter portrait;
+      margin: 10mm 11mm;
+    }
+
+    @media print {
+      * {
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+      }
+      html, body {
+        background: #ffffff !important;
+        color: #000000 !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        height: auto !important;
+        overflow: visible !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      body:not(.printing-exam) #preview-section {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      body.printing-exam #preview-section {
+        display: none !important;
+      }
+      body.printing-exam #tab-exam {
+        display: block !important;
+        padding: 0 !important;
+        margin: 0 !important;
+        background: #ffffff !important;
+      }
+      #official-print-area,
+      #exam-print-area {
+        box-shadow: none !important;
+        border: none !important;
+        border-radius: 0 !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        padding: 0 !important;
+        margin: 0 !important;
+      }
+      .print-avoid-break {
+        break-inside: avoid !important;
+        page-break-inside: avoid !important;
+      }
+      thead { display: table-header-group; }
+      tr { break-inside: avoid !important; page-break-inside: avoid !important; }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  <!-- =========================================================
+       BARRA SUPERIOR DE NAVEGACIÓN Y ACCIONES RÁPIDAS
+       ========================================================= -->
+  <header class="no-print sticky top-0 z-30 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6">
+      <!-- Fila 1: Marca + Acciones -->
+      <div class="py-3 flex flex-wrap items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-indigo-800 text-white flex items-center justify-center shadow-sm shrink-0">
+            <i data-lucide="atom" class="w-5 h-5"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="flex items-center gap-2">
+              <h1 class="font-display font-extrabold text-base sm:text-lg text-slate-900 dark:text-white tracking-tight truncate">FisicaPlan Pro</h1>
+              <span class="px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider rounded-md bg-emerald-50 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300 border border-emerald-200/70 dark:border-emerald-500/30">IEZ · SEG</span>
+            </div>
+            <div class="flex items-center gap-2 text-[11px] text-slate-500 dark:text-slate-400">
+              <span id="autosave-status" class="inline-flex items-center gap-1 text-emerald-600 dark:text-emerald-400 font-medium">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                Guardado automático
+              </span>
+              <span class="hidden sm:inline">•</span>
+              <span class="hidden sm:inline truncate">Zona Escolar 16 · Región Acapulco-Coyuca</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de acción rápida -->
+        <div class="flex flex-wrap items-center gap-1.5 sm:gap-2">
+          <button onclick="requestNewPlan()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Crear planeación en blanco">
+            <i data-lucide="file-plus" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+            <span class="hidden md:inline">Nueva</span>
+          </button>
+
+          <button onclick="requestLoadNov2026()" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 transition" title="Cargar ejemplo oficial Noviembre 2026">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            <span class="hidden lg:inline">Ejemplo Nov 2026</span>
+          </button>
+
+          <button onclick="exportJSON()" class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition" title="Exportar respaldo JSON">
+            <i data-lucide="download" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span class="hidden xl:inline">JSON</span>
+          </button>
+
+          <label class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition cursor-pointer" title="Importar respaldo JSON">
+            <i data-lucide="upload" class="w-3.5 h-3.5 text-slate-500"></i>
+            <span class="hidden xl:inline">Importar</span>
+            <input type="file" accept=".json" onchange="importJSON(event)" class="hidden" />
+          </label>
+
+          <button onclick="exportToWord()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            <span>Word (.doc)</span>
+          </button>
+
+          <button onclick="printPDF()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-xs transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            <span class="hidden sm:inline">PDF / Imprimir</span>
+          </button>
+
+          <button onclick="toggleTheme()" class="p-1.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" title="Cambiar tema claro/oscuro">
+            <i id="theme-icon" data-lucide="moon" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Fila 2: Pestañas principales -->
+      <nav class="flex items-center gap-1 overflow-x-auto -mb-px">
+        <button onclick="switchTab('general')" data-tab="general" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition">
+          <i data-lucide="school" class="w-4 h-4"></i>
+          1. Datos Generales y Encabezado
+        </button>
+        <button onclick="switchTab('weeks')" data-tab="weeks" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition">
+          <i data-lucide="calendar-range" class="w-4 h-4"></i>
+          2. Planeación por Semanas
+        </button>
+        <button onclick="switchTab('closing')" data-tab="closing" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition">
+          <i data-lucide="clipboard-check" class="w-4 h-4"></i>
+          3. Observaciones, Materiales y Firmas
+        </button>
+        <button onclick="switchTab('preview')" data-tab="preview" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition">
+          <i data-lucide="eye" class="w-4 h-4"></i>
+          4. Vista Previa Oficial
+        </button>
+        <button onclick="switchTab('exam')" data-tab="exam" class="nav-tab flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 whitespace-nowrap transition">
+          <i data-lucide="file-check-2" class="w-4 h-4"></i>
+          5. Generador de Exámenes
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- =========================================================
+       CONTENIDO PRINCIPAL
+       ========================================================= -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 py-6">
+
+    <!-- =======================================================
+         PESTAÑA 1: DATOS GENERALES Y ENCABEZADO INSTITUCIONAL
+         ======================================================= -->
+    <section id="tab-general" class="tab-panel no-print space-y-6">
+
+      <!-- Tarjeta: Logotipos y Encabezado Institucional -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="image" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Encabezado Institucional y Logotipos</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Sube los escudos oficiales (se guardan automáticamente en tu navegador) o usa las insignias predeterminadas.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+          <!-- Logo Izquierdo -->
+          <div class="lg:col-span-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center gap-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Logotipo Izquierdo (IEZ)</span>
+            <div id="preview-logo-left" class="w-20 h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden"></div>
+            <div class="flex items-center gap-2">
+              <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer transition">
+                Subir imagen
+                <input type="file" accept="image/*" onchange="handleLogoUpload('left', event)" class="hidden" />
+              </label>
+              <button onclick="resetLogo('left')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-xs font-semibold transition" title="Restaurar insignia por defecto">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Textos del encabezado -->
+          <div class="lg:col-span-6 space-y-2.5">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300">Líneas del Encabezado Oficial (una por renglón)</label>
+            <textarea id="field-headerLines" rows="6" oninput="updateField('headerLines', this.value)" class="w-full px-3.5 py-2.5 rounded-xl text-xs font-medium bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 focus:outline-none text-center leading-relaxed"></textarea>
+          </div>
+
+          <!-- Logo Derecho -->
+          <div class="lg:col-span-3 p-4 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center gap-3">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Logotipo Derecho (Guerrero)</span>
+            <div id="preview-logo-right" class="w-36 h-20 rounded-xl bg-white border border-slate-200 flex items-center justify-center p-1.5 overflow-hidden"></div>
+            <div class="flex items-center gap-2">
+              <label class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold cursor-pointer transition">
+                Subir imagen
+                <input type="file" accept="image/*" onchange="handleLogoUpload('right', event)" class="hidden" />
+              </label>
+              <button onclick="resetLogo('right')" class="px-2.5 py-1.5 rounded-lg bg-slate-200 hover:bg-slate-300 dark:bg-slate-700 dark:hover:bg-slate-600 text-xs font-semibold transition" title="Restaurar insignia por defecto">
+                <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tarjeta: Datos Generales del Proyecto -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+            <i data-lucide="user-check" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Datos Generales y Encuadre del Proyecto</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Información principal que llena el bloque superior de tu formato oficial.</p>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Escuela</label>
+            <input id="field-school" type="text" oninput="updateField('school', this.value)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Trimestre</label>
+            <select id="field-trimester" onchange="updateField('trimester', this.value)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">
+              <option value="Primero">Primero</option>
+              <option value="Segundo">Segundo</option>
+              <option value="Tercero">Tercero</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Fase</label>
+            <input id="field-phase" type="text" oninput="updateField('phase', this.value)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Profesor</label>
+            <input id="field-teacher" type="text" oninput="updateField('teacher', this.value)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Grados y grupos</label>
+            <input id="field-groups" type="text" oninput="updateField('groups', this.value)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Disciplina</label>
+            <input id="field-discipline" type="text" oninput="updateField('discipline', this.value)" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Temporalidad del proyecto</label>
+            <input id="field-temporality" type="text" oninput="updateField('temporality', this.value)" placeholder="Ej. 02 al 30 de noviembre del 2026" class="w-full px-3.5 py-2 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nombre del proyecto</label>
+            <input id="field-projectName" type="text" oninput="updateField('projectName', this.value)" class="w-full px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+
+        <!-- Escenario -->
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">Escenario (se marcará con "xx" en el formato oficial)</label>
+          <div id="scenarios-container" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Propósito y Situación-problema -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Propósito</label>
+            <textarea id="field-purpose" rows="4" oninput="updateField('purpose', this.value)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Descripción Situación - problema</label>
+            <textarea id="field-problemDesc" rows="4" oninput="updateField('problemDesc', this.value)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+
+        <!-- Ejes Articuladores -->
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">Ejes Articuladores (selecciona los que llevan "xx")</label>
+          <div id="axes-container" class="flex flex-wrap gap-2"></div>
+        </div>
+
+        <!-- Campos Formativos -->
+        <div class="pt-2 border-t border-slate-100 dark:border-slate-800">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-2">Campos Formativos (selecciona los que llevan "xx")</label>
+          <div id="fields-container" class="flex flex-wrap gap-2"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PESTAÑA 2: PLANEACIÓN POR SEMANAS (SESIONES 1-2, 3-4, 5-6)
+         ======================================================= -->
+    <section id="tab-weeks" class="tab-panel no-print hidden space-y-5">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4 shadow-xs">
+        <div>
+          <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Planeación Mensual por Semanas (Catálogo Ríos de Tinta + SEP)</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cada semana se organiza en 3 bloques (<strong>SESIÓN 1 - 2</strong>, <strong>SESIÓN 3 - 4</strong> y <strong>SESIÓN 5 - 6</strong>) con <em>rowspan</em> automático en el documento oficial.</p>
+        </div>
+        <button onclick="addWeek()" class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition shrink-0">
+          <i data-lucide="plus" class="w-4 h-4"></i>
+          Agregar Semana
+        </button>
+      </div>
+
+      <div id="weeks-list" class="space-y-6">
+        <!-- Tarjetas de semanas renderizadas dinámicamente -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PESTAÑA 3: OBSERVACIONES, MATERIALES Y FIRMAS OFICIALES
+         ======================================================= -->
+    <section id="tab-closing" class="tab-panel no-print hidden space-y-6">
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+            <i data-lucide="file-pen" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Observaciones y Materiales Didácticos</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Textos que aparecen al cierre de la tabla principal de tu planeación.</p>
+          </div>
+        </div>
+
+        <div class="space-y-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">OBSERVACIONES</label>
+            <textarea id="field-observations" rows="3" oninput="updateField('observations', this.value)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1.5">MATERIALES DIDÁCTICOS / CRITERIOS GENERALES</label>
+            <textarea id="field-materialsFooter" rows="3" oninput="updateField('materialsFooter', this.value)" class="w-full px-3.5 py-2.5 rounded-xl text-sm bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none"></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Bloque de 5 firmas institucionales -->
+      <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 sm:p-6 shadow-xs space-y-5">
+        <div class="flex items-center gap-2.5">
+          <div class="w-8 h-8 rounded-lg bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+            <i data-lucide="pen-tool" class="w-4 h-4"></i>
+          </div>
+          <div>
+            <h2 class="font-display font-bold text-base text-slate-900 dark:text-white">Bloque de Firmas Institucionales (5 Columnas)</h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Edita los cargos o nombres según la estructura de tu plantel.</p>
+          </div>
+        </div>
+
+        <div id="signatures-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PESTAÑA 4: VISTA PREVIA OFICIAL (PDF / WORD .DOC)
+         ======================================================= -->
+    <section id="preview-section" class="tab-panel hidden">
+      <div class="no-print mb-4 flex flex-wrap items-center justify-between gap-3 bg-white dark:bg-slate-900 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-xs">
+        <div class="text-xs text-slate-600 dark:text-slate-300">
+          <strong class="text-slate-900 dark:text-white">Vista Previa del Formato Oficial:</strong> Revisa que las marcas <code class="px-1 py-0.5 bg-slate-100 dark:bg-slate-800 rounded font-bold">xx</code>, las semanas y las 5 firmas estén listas antes de imprimir o descargar en Word.
+        </div>
+        <div class="flex items-center gap-2">
+          <button onclick="exportToWord()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition">
+            <i data-lucide="file-text" class="w-4 h-4"></i>
+            Descargar Word (.doc)
+          </button>
+          <button onclick="printPDF()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-xs transition">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            Imprimir / Guardar PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Hoja Carta Oficial -->
+      <div id="official-print-area" class="official-doc max-w-[850px] mx-auto rounded-xl shadow-xl border border-slate-300 p-6 sm:p-8 overflow-x-auto">
+        <!-- Renderizado dinámicamente -->
+      </div>
+    </section>
+
+    <!-- =======================================================
+         PESTAÑA 5: GENERADOR DE EXÁMENES OFICIALES (IEZ / SEG)
+         ======================================================= -->
+    <section id="tab-exam" class="tab-panel hidden space-y-6">
+      <!-- Barra de herramientas del examen -->
+      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-4 sm:p-5 shadow-xs flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-display font-bold text-base text-slate-900 dark:text-white flex items-center gap-2">
+            <i data-lucide="file-check-2" class="w-5 h-5 text-indigo-600 dark:text-indigo-400"></i>
+            Generador de Exámenes — Instituto Emiliano Zapata
+          </h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Edita los reactivos, agrega tablas de apoyo visual y exporta el examen oficial en Word (.doc) o PDF.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="requestNewExam()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 transition">
+            <i data-lucide="file-plus" class="w-3.5 h-3.5 text-indigo-600 dark:text-indigo-400"></i>
+            Nuevo Examen
+          </button>
+
+          <button onclick="requestLoadNov2026Exam()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-indigo-50 hover:bg-indigo-100 dark:bg-indigo-500/15 dark:hover:bg-indigo-500/25 text-indigo-700 dark:text-indigo-300 transition">
+            <i data-lucide="sparkles" class="w-3.5 h-3.5"></i>
+            Cargar Nov 2026
+          </button>
+
+          <label class="inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-semibold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200/80 dark:border-emerald-500/30 cursor-pointer select-none">
+            <input id="exam-answer-key-toggle" type="checkbox" onchange="toggleAnswerKey(this.checked)" class="rounded text-emerald-600 focus:ring-emerald-500" />
+            <span>Modo Clave (Docente)</span>
+          </label>
+
+          <button onclick="exportExamToWord()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-blue-600 hover:bg-blue-700 text-white shadow-xs transition">
+            <i data-lucide="file-text" class="w-3.5 h-3.5"></i>
+            Word (.doc)
+          </button>
+
+          <button onclick="printExamPDF()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 dark:bg-indigo-600 dark:hover:bg-indigo-500 text-white shadow-xs transition">
+            <i data-lucide="printer" class="w-3.5 h-3.5"></i>
+            PDF / Imprimir
+          </button>
+        </div>
+      </div>
+
+      <!-- Datos del Encabezado del Examen -->
+      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-4">
+        <div class="flex items-center justify-between flex-wrap gap-2">
+          <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Encabezado y Datos del Examen</h3>
+          <span class="text-[11px] text-slate-500 dark:text-slate-400">Usa automáticamente los logotipos cargados en la Pestaña 1</span>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3.5">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Ciclo Escolar</label>
+            <input id="exam-cycle" type="text" oninput="updateExamField('cycle', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Instituto</label>
+            <input id="exam-school" type="text" oninput="updateExamField('school', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Grado y Grupo</label>
+            <input id="exam-grade" type="text" oninput="updateExamField('grade', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Título del Examen (Mes/Periodo)</label>
+            <input id="exam-title" type="text" oninput="updateExamField('title', this.value)" class="w-full px-3 py-2 rounded-xl text-xs font-semibold bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Examen de (Asignatura)</label>
+            <input id="exam-subject" type="text" oninput="updateExamField('subject', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Nombre del Maestro</label>
+            <input id="exam-teacher" type="text" oninput="updateExamField('teacher', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <label class="block text-xs font-semibold text-slate-600 dark:text-slate-300 mb-1">Instrucciones</label>
+            <input id="exam-instructions" type="text" oninput="updateExamField('instructions', this.value)" class="w-full px-3 py-2 rounded-xl text-xs bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Editor de Reactivos -->
+      <div class="no-print bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 p-5 shadow-xs space-y-4">
+        <div class="flex flex-wrap items-center justify-between gap-3">
+          <div>
+            <h3 class="font-display font-bold text-sm text-slate-900 dark:text-white">Editor Interactivo de Reactivos (<span id="exam-q-count">0</span>)</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Agrega, reordena o inserta reactivos sugeridos del libro Ríos de Tinta.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <select id="suggested-unit-select" onchange="insertSuggestedQuestion(this.value); this.value='';" class="px-3 py-2 rounded-xl text-xs font-semibold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 focus:outline-none">
+              <option value="">⚡ Insertar reactivo sugerido...</option>
+              <option value="U1">Unidad 1: Conocimiento científico y medición</option>
+              <option value="U2">Unidad 2: Fuerza, movimiento y energía</option>
+              <option value="U3">Unidad 3: Electricidad, universo y clima</option>
+            </select>
+            <button onclick="addExamQuestion()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition">
+              <i data-lucide="plus" class="w-4 h-4"></i>
+              Agregar Reactivo
+            </button>
+          </div>
+        </div>
+
+        <div id="exam-questions-editor" class="space-y-3">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Vista Previa Oficial del Examen -->
+      <div class="space-y-2">
+        <div class="no-print flex items-center justify-between px-1">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">Vista Previa Oficial del Examen (Tamaño Carta)</span>
+          <span class="text-xs text-slate-500 dark:text-slate-400">Se actualiza en tiempo real</span>
+        </div>
+        <div id="exam-print-area" class="official-doc max-w-[850px] mx-auto rounded-xl shadow-xl border border-slate-300 p-6 sm:p-8 overflow-x-auto">
+          <!-- Renderizado dinámicamente -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- =========================================================
+       MODAL DE CONFIRMACIÓN PERSONALIZADO
+       ========================================================= -->
+  <div id="confirm-modal" class="no-print fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/60 backdrop-blur-xs">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 max-w-sm w-full p-6 shadow-2xl space-y-4">
+      <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-600 dark:text-amber-400 flex items-center justify-center shrink-0">
+          <i data-lucide="alert-triangle" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <h3 id="modal-title" class="font-display font-bold text-base text-slate-900 dark:text-white">Confirmar acción</h3>
+          <p id="modal-msg" class="text-xs text-slate-500 dark:text-slate-400 mt-1"></p>
+        </div>
+      </div>
+      <div class="flex justify-end gap-2 pt-2">
+        <button onclick="closeModal()" class="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Cancelar</button>
+        <button id="modal-confirm-btn" class="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white transition">Confirmar</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toast-container" class="no-print fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- =========================================================
+       JAVASCRIPT: CATÁLOGO, ESTADO, RENDER Y EXPORTACIÓN WORD/PDF
+       ========================================================= -->
+  <script>
+    /* ==========================================================
+       1. CATÁLOGO COMPLETO RÍOS DE TINTA (31 LECCIONES + 3 PROYECTOS) + SEP
+       ========================================================== */
+    const BOOK_CATALOG = [
+      // UNIDAD 1
+      { id: 'L1', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 1: Problemas en el mundo que nos rodea', pages: '10–15', content: 'El pensamiento científico, una forma de plantear y solucionar problemas y su incidencia en la transformación de la sociedad.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L2', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 2: El desarrollo de la Física', pages: '16–21', content: 'El pensamiento científico, una forma de plantear y solucionar problemas y su incidencia en la transformación de la sociedad.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L3', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 3: ¿Cómo se miden las cosas?', pages: '22–27', content: 'Fenómenos, unidades y medidas en física.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L4', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 4: Sistema Internacional de Unidades (SI)', pages: '28–33', content: 'Fenómenos, unidades y medidas en física.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L5', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 5: Instrumentos de medición', pages: '34–41', content: 'Reconoce los instrumentos de medición. Recupera el Sistema Métrico Decimal y nombra sus múltiplos y submúltiplos decimales.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L6', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 6: Materiales y artefactos', pages: '42–47', content: 'Estructura, propiedades y características de la materia.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L7', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 7: Estructura de la materia', pages: '48–53', content: 'Estructura, propiedades y características de la materia.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L8', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 8: El modelo atómico', pages: '54–59', content: 'Estructura, propiedades y características de la materia.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L9', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 9: Los estados de la materia', pages: '60–67', content: 'Estados de agregación de la materia.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L10', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'LECCIÓN 10: Temperatura y equilibrio térmico', pages: '68–73', content: 'Estados de agregación de la materia.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'P1', unit: 'UNIDAD 1. El conocimiento científico', lesson: 'PROYECTO UNIDAD 1: Estructura de la materia', pages: '74–76', content: 'Estructura, propiedades y estados de agregación de la materia.', book: 'Libro de la editorial Ríos de tinta Física' },
+
+      // UNIDAD 2
+      { id: 'L11', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 11: La fuerza', pages: '80–85', content: 'Interacciones en fenómenos relacionados con la fuerza y el movimiento.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L12', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 12: El movimiento', pages: '86–95', content: 'Interacciones en fenómenos relacionados con la fuerza y el movimiento.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L13', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 13: Fuerzas en equilibrio', pages: '96–101', content: 'Interacciones en fenómenos relacionados con la fuerza y el movimiento.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L14', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 14: Principios de Pascal y Arquímedes', pages: '102–107', content: 'Principios de Pascal y de Arquímedes.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L15', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 15: Aportaciones de Pascal y de Arquímedes', pages: '108–111', content: 'Principios de Pascal y de Arquímedes.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L16', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 16: Energía mecánica', pages: '112–117', content: 'Saberes y prácticas para el aprovechamiento de energías y la sustentabilidad.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L17', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 17: Energía calorífica', pages: '118–125', content: 'Saberes y prácticas para el aprovechamiento de energías y la sustentabilidad.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L18', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 18: Energías renovables y no renovables', pages: '126–131', content: 'Saberes y prácticas para el aprovechamiento de energías y la sustentabilidad.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L19', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'LECCIÓN 19: La energía del sol', pages: '132–135', content: 'Saberes y prácticas para el aprovechamiento de energías y la sustentabilidad.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'P2', unit: 'UNIDAD 2. Energía: usos y aplicaciones', lesson: 'PROYECTO UNIDAD 2: Energía', pages: '136–138', content: 'Saberes y prácticas para el aprovechamiento de energías y la sustentabilidad.', book: 'Libro de la editorial Ríos de tinta Física' },
+
+      // UNIDAD 3
+      { id: 'L20', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 20: La electricidad', pages: '142–151', content: 'Interacciones de la electricidad y el magnetismo.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L21', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 21: El magnetismo', pages: '152–155', content: 'Interacciones de la electricidad y el magnetismo.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L22', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 22: Electromagnetismo', pages: '156–165', content: 'Interacciones de la electricidad y el magnetismo.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L23', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 23: Telecomunicaciones', pages: '166–169', content: 'Interacciones de la electricidad y el magnetismo.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L24', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 24: El universo', pages: '170–175', content: 'Composición del Universo y Sistema Solar.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L25', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 25: Exploración del espacio', pages: '176–181', content: 'Composición del Universo y Sistema Solar.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L26', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 26: El sistema solar', pages: '182–187', content: 'Composición del Universo y Sistema Solar.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L27', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 27: La actividad humana y la temperatura del planeta', pages: '188–193', content: 'Fenómenos, procesos y factores asociados al cambio climático.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L28', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 28: Importancia de la radiación solar', pages: '194–197', content: 'Fenómenos, procesos y factores asociados al cambio climático.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L29', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 29: Emisión de gases', pages: '198–205', content: 'Fenómenos, procesos y factores asociados al cambio climático.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L30', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 30: Cambio climático y fenómenos asociados con él', pages: '206–211', content: 'Fenómenos, procesos y factores asociados al cambio climático.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'L31', unit: 'UNIDAD 3. Interacciones', lesson: 'LECCIÓN 31: El cuidado del medio ambiente', pages: '212–217', content: 'Fenómenos, procesos y factores asociados al cambio climático.', book: 'Libro de la editorial Ríos de tinta Física' },
+      { id: 'P3', unit: 'UNIDAD 3. Interacciones', lesson: 'PROYECTO UNIDAD 3: Fenómenos meteorológicos extremos', pages: '218–220', content: 'Fenómenos, procesos y factores asociados al cambio climático.', book: 'Libro de la editorial Ríos de tinta Física' },
+
+      // LIBRO SEP
+      { id: 'SEP', unit: 'PERIODO I · LIBRO DE LA SEP', lesson: 'Múltiplos y submúltiplos de sistemas de medidas (SEP)', pages: '62–68', content: 'Unidades y medidas utilizados en Física (Sistema Métrico Decimal y Sistema Inglés).', book: 'Libro de la SEP' }
+    ];
+
+    const SCENARIOS_LIST = ['Comunitario', 'Escolar', 'Aula'];
+    const AXES_LIST = [
+      'Inclusión',
+      'Pensamiento crítico',
+      'Interculturalidad Crítica',
+      'Igualdad de Género',
+      'Vida saludable',
+      'Apropiación de las culturas a través de la lectura y la escritura',
+      'Artes y experiencias estéticas'
+    ];
+    const FIELDS_LIST = [
+      'Lenguajes',
+      'Saberes y pensamiento científico.',
+      'Ética, naturaleza y sociedad.',
+      'De lo humano y lo comunitario'
+    ];
+
+    const DEFAULT_EVAL_TEXT = 'Exposición\nDisciplina\nTrabajos en clase\nApuntes en la libreta\nParticipación individual y grupal';
+
+    /* Insignias SVG limpias por defecto si el usuario no sube imágenes */
+    const DEFAULT_LOGO_LEFT_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 140" width="68" height="78">
+        <path d="M60 6 L110 20 L104 92 C100 116 60 134 60 134 C60 134 20 116 16 92 L10 20 Z" fill="#fef08a" stroke="#991b1b" stroke-width="4"/>
+        <path d="M60 22 L94 32 L90 88 C86 104 60 118 60 118 C60 118 34 104 30 88 L26 32 Z" fill="#a3e635" stroke="#991b1b" stroke-width="2.5"/>
+        <rect x="40" y="42" width="40" height="52" rx="4" fill="#fde68a" stroke="#78350f" stroke-width="1.5"/>
+        <text x="60" y="18" text-anchor="middle" font-family="Arial" font-size="9" font-weight="bold" fill="#991b1b">INSTITUTO</text>
+        <text x="60" y="64" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1e293b">Tierra y</text>
+        <text x="60" y="78" text-anchor="middle" font-family="Georgia" font-size="10" font-style="italic" fill="#1e293b">Libertad</text>
+        <text x="60" y="110" text-anchor="middle" font-family="Arial" font-size="7.5" font-weight="bold" fill="#991b1b">EMILIANO ZAPATA</text>
+      </svg>
+    `;
+
+    const DEFAULT_LOGO_RIGHT_SVG = `
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 80" width="145" height="52">
+        <rect x="2" y="2" width="216" height="76" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1.5"/>
+        <path d="M26 18 L44 18 L48 54 L35 64 L22 54 Z" fill="#b45309" opacity="0.9"/>
+        <line x1="60" y1="14" x2="60" y2="66" stroke="#b45309" stroke-width="2"/>
+        <text x="72" y="28" font-family="Arial" font-size="9" font-weight="bold" fill="#475569">TRANSFORMANDO</text>
+        <text x="72" y="45" font-family="Arial" font-size="16" font-weight="800" fill="#334155">GUERRERO</text>
+        <text x="72" y="58" font-family="Arial" font-size="8.5" font-weight="bold" fill="#991b1b">GOBIERNO DEL ESTADO</text>
+        <text x="72" y="68" font-family="Arial" font-size="8" font-weight="bold" fill="#991b1b">2021 - 2027</text>
+      </svg>
+    `;
+
+    /* ==========================================================
+       2. PLANTILLAS DE DATOS (EJEMPLO NOVIEMBRE 2026 Y EN BLANCO)
+       ========================================================== */
+    function getNov2026Example() {
+      return {
+        headerLines: [
+          'SECRETARÍA DE EDUCACIÓN GUERRERO',
+          'SUBSECRETARÍA DE EDUCACIÓN BÁSICA',
+          'DIRECCIÓN DE EDUCACIÓN SECUNDARIA',
+          'DEPARTAMENTO DE ESCUELAS SECUNDARIAS GENERALES',
+          'JEFATURA DE ENSEÑANZA DE LA ZONA ESCOLAR 16',
+          'REGIÓN ACAPULCO COYUCA',
+          'CICLO ESCOLAR 2026-2027'
+        ].join('\n'),
+        school: 'Instituto Emiliano Zapata',
+        trimester: 'Segundo',
+        phase: '6',
+        groups: 'Segundo “A,B,C”',
+        teacher: 'Adelfo Chino Carrillo',
+        temporality: '02 al 30 de noviembre del 2026',
+        discipline: 'Ciencias física.',
+        projectName: 'SISTEMA INTERNACIONAL DE MEDIDAS',
+        scenarios: ['Escolar'],
+        purpose: 'Comprender y valorar la importancia de la medición en la física y en la vida cotidiana, mediante el uso crítico del Sistema Internacional de Unidades (SI), la aplicación de conversiones y la estimación de magnitudes, para expresar y analizar fenómenos naturales con rigor y precisión.',
+        problemDesc: 'En la vida cotidiana, en la actividad comercial y en el desarrollo de proyectos técnicos de la comunidad, es común enfrentar situaciones donde la falta de precisión, el desconocimiento de las magnitudes físicas o el uso inadecuado de las unidades de medida del Sistema Internacional (SI) provocan errores en la construcción, el intercambio de productos o la interpretación de fenómenos naturales. Esto evidencia la necesidad de desarrollar un pensamiento crítico y riguroso sobre cómo cuantificamos nuestro entorno para tomar decisiones informadas y resolver problemas prácticos.',
+        axes: [
+          'Inclusión',
+          'Pensamiento crítico',
+          'Vida saludable',
+          'Apropiación de las culturas a través de la lectura y la escritura'
+        ],
+        fields: [
+          'Saberes y pensamiento científico.',
+          'De lo humano y lo comunitario'
+        ],
+        weeks: [
+          {
+            id: 'w1',
+            catalogId: 'L4',
+            unitTitle: 'UNIDAD I. Problemas en el mundo que nos rodea',
+            lessonTitle: 'LECCIÓN 4: Sistema Internacional de Unidades (SI).',
+            content: 'Fenómenos, unidades y medidas en física.',
+            dates: '02 de noviembre al 06 de noviembre',
+            hours: '6 HORAS A LA SEMANA',
+            sessions: [
+              {
+                label: 'SESIÓN 1 - 2',
+                inicio: '• Realizar una lectura guiada del tema “Sistema internacional de unidades (SI)” y escribir un resumen del mismo de la página 28.',
+                desarrollo: '• Realizar la “actividad” de la página 28.\n• Realizar una lectura guiada de los temas “Magnitudes y Unidades” y escribir un resumen de los temas de la página 29.\n• Realizar la “actividad” de la página 29.',
+                cierre: '• Presentar su producto elaborado.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 28 – 29',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 3 - 4',
+                inicio: '• Realizar una lectura guiada del tema “El desarrollo de la física” de la página 16.',
+                desarrollo: '• Escribir los textos “La sostenibilidad...” y “En 2020, 79%...” de la página 16.\n• Realizar la “Actividad” de la página 16.\n• Realizar una lectura guiada del tema “La física en las sociedades humanas” de la página 17 y realizar la “Actividad” de la página 17.',
+                cierre: '• Escribir el PDA de la página 16.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 30 – 31',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 5 - 6',
+                inicio: '• Realizar una lectura guiada del tema “Prefijos del SI” y realizar un resumen de la página 32.',
+                desarrollo: '• Dibujar la tabla 1.5 unidades derivadas de la página 32.\n• Realizar la “actividad” de la página 32.\n• Tarea: realizar la actividad “STEM” de la página 33.',
+                cierre: '• Revisión sobre los temas de los proyectos.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 32 – 33',
+                eval: DEFAULT_EVAL_TEXT
+              }
+            ]
+          },
+          {
+            id: 'w2',
+            catalogId: 'L5',
+            unitTitle: 'PERIODO I · UNIDAD 1 · INSTRUMENTOS DE MEDICIÓN',
+            lessonTitle: 'LECCIÓN 5: Instrumentos de medición',
+            content: 'Reconoce los instrumentos de medición. Recupera el Sistema Métrico Decimal y nombra sus múltiplos y submúltiplos decimales.',
+            dates: '09 de noviembre al 13 de noviembre',
+            hours: '6 HORAS A LA SEMANA',
+            sessions: [
+              {
+                label: 'SESIÓN 1 - 2',
+                inicio: '• Realizar la actividad “Para terminar…” de la página 33.',
+                desarrollo: '• Dibujar la tabla 1.5 unidades derivadas de la página 32.\n• Realizar una lectura guiada del tema “Instrumentos de medición” y realizar un resumen del mismo de la página 34.',
+                cierre: '• Revisión sobre los temas de los proyectos.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 33 – 34',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 3 - 4',
+                inicio: '• Realizar la “actividad” de la página 34.',
+                desarrollo: '• Realizar una lectura guiada del tema “Los instrumentos de medición” y realizar un resumen de la página 35.\n• Realizar una lectura guiada del tema “El termómetro” y realizar un resumen de la página 35.\n• Dibujar la figura 1.20 de la página 35.',
+                cierre: '• Revisión sobre los temas de los proyectos.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 34 – 35',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 5 - 6',
+                inicio: '• Realizar el “Experimento en…” de las páginas 35 - 36.',
+                desarrollo: '• Realizar la “actividad” de la página 36.\n• Tarea: realizar la actividad “STEM” de la página 33.\n• Realizar una lectura guiada del tema “Conversiones en el sistema métrico decimal” de la página 37.',
+                cierre: '• Revisión sobre los temas de los proyectos.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 35 – 37',
+                eval: DEFAULT_EVAL_TEXT
+              }
+            ]
+          },
+          {
+            id: 'w3',
+            catalogId: 'L5',
+            unitTitle: 'PERIODO I · UNIDAD 1 · INSTRUMENTOS DE MEDICIÓN',
+            lessonTitle: 'LECCIÓN 5: Conversiones y Notación Científica',
+            content: 'Reconoce los instrumentos de medición. Recupera el Sistema Métrico Decimal y nombra sus múltiplos y submúltiplos decimales.',
+            dates: '16 de noviembre al 20 de noviembre',
+            hours: '6 HORAS A LA SEMANA',
+            sessions: [
+              {
+                label: 'SESIÓN 1 - 2',
+                inicio: '• Analizar y escribir el ejemplo 1 de la página 37.',
+                desarrollo: '• Analizar los ejemplos 2 - 4 de las páginas 37 - 39.\n• Realizar la “actividad” de la página 39.',
+                cierre: '• Revisión sobre los temas de los proyectos.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 37 – 39',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 3 - 4',
+                inicio: '• Realizar una lectura guiada del tema “Notación científica” y realizar un resumen del mismo de la página 39.',
+                desarrollo: '• Realizar la “actividad” de la página 39.\n• Realizar una lectura guiada del tema “Uso de los prefijos del SI” y realizar un resumen del mismo de la página 40.',
+                cierre: '• Revisión sobre los temas de los proyectos.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 39 – 40',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 5 - 6',
+                inicio: '• Escribir el texto completo del tema “Conversiones de tiempo” de la página 41.',
+                desarrollo: '• Realizar la “actividad” de la página 41 y la actividad “Para terminar” de la página 41.\n• Realizar una lectura guiada y resumen del tema “Materiales y artefactos” de la página 42 y su actividad.',
+                cierre: '• Dibujar la figura 1.25 de la página 41.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la editorial Ríos de tinta Física\nPáginas 41 – 42',
+                eval: DEFAULT_EVAL_TEXT
+              }
+            ]
+          },
+          {
+            id: 'w4',
+            catalogId: 'SEP',
+            unitTitle: 'PERIODO I · MÚLTIPLOS Y SUBMÚLTIPLOS DE SISTEMAS DE MEDIDAS',
+            lessonTitle: 'S E P',
+            content: 'Múltiplos y submúltiplos de sistemas de medidas y conversiones entre magnitudes.',
+            dates: '23 de noviembre al 27 de noviembre',
+            hours: '6 HORAS A LA SEMANA',
+            sessions: [
+              {
+                label: 'SESIÓN 1 - 2',
+                inicio: '• Realizar una lectura guiada del tema “Múltiplos y submúltiplos de sistemas de medidas” y escribir los 2 párrafos de la página 62 del libro de la SEP.',
+                desarrollo: '• Dibujar la tabla Múltiplos y submúltiplos del metro de la página 63.\n• Dibujar la tabla Múltiplos y submúltiplos del gramo de la página 64.',
+                cierre: '• Realizar un resumen de la página 63.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la SEP\nPáginas 62 – 64',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 3 - 4',
+                inicio: '• Realizar una lectura guiada del tema “Múltiplos y submúltiplos de unidades del sistema inglés” de la página 65.',
+                desarrollo: '• Realizar un resumen del tema “Múltiplos y submúltiplos de unidades del sistema inglés” de la página 65.\n• Dibujar la tabla “Equivalencias entre el sistema inglés y el SI” de la página 65.',
+                cierre: '• Escribir en su libreta el texto que se encuentra en la parte de debajo de la gráfica de la página 65.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la SEP\nPáginas 65 – 65',
+                eval: DEFAULT_EVAL_TEXT
+              },
+              {
+                label: 'SESIÓN 5 - 6',
+                inicio: '• Realizar una lectura guiada del tema “Problemas que implican conversiones entre distintas magnitudes” de la página 66.',
+                desarrollo: '• Escribir los primeros 2 párrafos de la página 66.\n• Escribir el ejemplo #2 de la página 67.',
+                cierre: '• Escribir los 2 últimos párrafos de la parte de debajo de la página 68.',
+                book: 'Trabajar en:\nLibreta de apuntes\nLibro de la SEP\nPáginas 66 – 68',
+                eval: DEFAULT_EVAL_TEXT
+              }
+            ]
+          }
+        ],
+        observations: 'NOTA 1: La planeación es flexible de acuerdo a su contenido y proceso.\nNOTA 2: Se retomaron unas actividades del mes pasado por actividades realizadas del IEZ.',
+        materialsFooter: 'Asistencia – Participación Individual y en equipos – Disciplina – Examen – Exposiciones – Tareas – Trabajos en Clase. (Revisión de libretas, Folio – fecha - margen – forro – conteo de firmas – limpieza de los trabajos).',
+        signatures: [
+          { role: 'Directora', name: 'Mtra. Carmen Lili Astudillo Barragán' },
+          { role: 'Subdirectora', name: 'Mtra. Miriam Barragán Isaías' },
+          { role: 'Jefe de enseñanza', name: '' },
+          { role: 'Coordinación', name: 'Ing. Griselda Sánchez Florentino' },
+          { role: 'Elaboró', name: 'Profr. Adelfo Chino Carrillo' }
+        ]
+      };
+    }
+
+    function getBlankPlan() {
+      const base = getNov2026Example();
+      base.temporality = '';
+      base.projectName = '';
+      base.purpose = '';
+      base.problemDesc = '';
+      base.weeks = [createEmptyWeek('L1')];
+      base.observations = 'NOTA 1: La planeación es flexible de acuerdo a su contenido y proceso.';
+      return base;
+    }
+
+    function createEmptyWeek(catalogId = 'L1') {
+      const item = BOOK_CATALOG.find(c => c.id === catalogId) || BOOK_CATALOG[0];
+      return {
+        id: 'w_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+        catalogId: item.id,
+        unitTitle: item.unit,
+        lessonTitle: item.lesson,
+        content: item.content,
+        dates: 'Del __ al __ de ____',
+        hours: '6 HORAS A LA SEMANA',
+        sessions: [
+          {
+            label: 'SESIÓN 1 - 2',
+            inicio: `• Realizar una lectura guiada de ${item.lesson}.`,
+            desarrollo: `• Elaborar resumen y resolver las actividades correspondientes del libro.`,
+            cierre: '• Presentar su producto elaborado.',
+            book: `Trabajar en:\nLibreta de apuntes\n${item.book}\nPáginas ${item.pages}`,
+            eval: DEFAULT_EVAL_TEXT
+          },
+          {
+            label: 'SESIÓN 3 - 4',
+            inicio: '• Recuperación de conocimientos previos de la sesión anterior.',
+            desarrollo: '• Desarrollo de ejercicios prácticos / experimentales en equipo.',
+            cierre: '• Revisión y retroalimentación grupal.',
+            book: `Trabajar en:\nLibreta de apuntes\n${item.book}\nPáginas ${item.pages}`,
+            eval: DEFAULT_EVAL_TEXT
+          },
+          {
+            label: 'SESIÓN 5 - 6',
+            inicio: '• Análisis de aplicación en la vida cotidiana.',
+            desarrollo: '• Actividad integradora o actividad STEM de la lección.',
+            cierre: '• Revisión sobre los avances del proyecto.',
+            book: `Trabajar en:\nLibreta de apuntes\n${item.book}\nPáginas ${item.pages}`,
+            eval: DEFAULT_EVAL_TEXT
+          }
+        ]
+      };
+    }
+
+    /* ==========================================================
+       3. ESTADO Y PERSISTENCIA (localStorage)
+       ========================================================== */
+    const STORAGE_PLAN_KEY = 'fisicaplan_iez_v2_plan';
+    const STORAGE_LOGOS_KEY = 'fisicaplan_iez_v2_logos';
+    const STORAGE_THEME_KEY = 'fisicaplan_iez_v2_theme';
+    const STORAGE_EXAM_KEY = 'fisicaplan_iez_v2_exam';
+
+    let planData = null;
+    let examData = null;
+    let showExamAnswerKey = false;
+    let logos = { left: null, right: null };
+    let activeTab = 'general';
+
+    const SUGGESTED_QUESTIONS = {
+      U1: [
+        { text: '¿Cuál es la unidad básica de longitud en el Sistema Internacional de Unidades (SI)?', a: 'Kilómetro (km)', b: 'Metro (m)', c: 'Centímetro (cm)', correct: 'b', supportTable: 'none' },
+        { text: 'Instrumento utilizado para medir la temperatura de un cuerpo o sustancia…', a: 'Termómetro', b: 'Dinamómetro', c: 'Cronómetro', correct: 'a', supportTable: 'none' },
+        { text: 'Estado de agregación de la materia que tiene forma y volumen definidos…', a: 'Líquido', b: 'Gaseoso', c: 'Sólido', correct: 'c', supportTable: 'none' }
+      ],
+      U2: [
+        { text: '¿Cuál es la unidad de medida de la fuerza en el Sistema Internacional (SI)?', a: 'Joule (J)', b: 'Newton (N)', c: 'Watt (W)', correct: 'b', supportTable: 'none' },
+        { text: 'La energía asociada al movimiento de los cuerpos se denomina…', a: 'Energía cinética', b: 'Energía potencial gravitatoria', c: 'Energía química', correct: 'a', supportTable: 'none' },
+        { text: 'Principio físico que explica el funcionamiento de la prensa hidráulica…', a: 'Principio de Arquímedes', b: 'Principio de Pascal', c: 'Ley de Ohm', correct: 'b', supportTable: 'none' }
+      ],
+      U3: [
+        { text: 'Fenómeno físico que relaciona la electricidad y el magnetismo…', a: 'Electromagnetismo', b: 'Termodinámica', c: 'Acústica', correct: 'a', supportTable: 'none' },
+        { text: '¿Cuál es la estrella central de nuestro Sistema Solar?', a: 'La Luna', b: 'El Sol', c: 'Alfa Centauri', correct: 'b', supportTable: 'none' },
+        { text: 'Principal gas de efecto invernadero emitido por la quema de combustibles fósiles…', a: 'Oxígeno (O₂)', b: 'Nitrógeno (N₂)', c: 'Dióxido de carbono (CO₂)', correct: 'c', supportTable: 'none' }
+      ]
+    };
+
+    function getNov2026Exam() {
+      return {
+        cycle: 'CICLO ESCOLAR 2026 – 2027',
+        school: 'INSTITUTO “EMILIANO ZAPATA”',
+        grade: '2° “_____”',
+        title: 'EXAMEN DE NOVIEMBRE',
+        subject: 'CIENCIAS FÍSICA',
+        teacher: 'ADELFO CHINO CARRILLO.',
+        instructions: 'I.- Instrucciones: Analiza y responde correctamente.',
+        questions: [
+          { id: 'q1', text: 'México se adhirió al tratado del metro en:', a: '1890', b: '1875', c: '1980', correct: 'a', supportTable: 'none' },
+          { id: 'q2', text: 'La Oficina Internacional de Pesos y Medidas se ubica en…', a: 'México', b: 'Alemania', c: 'París, Francia', correct: 'c', supportTable: 'none' },
+          { id: 'q3', text: 'Cuáles son múltiplos de unidad de longitud…', a: 'km, hm, dam', b: 'kg, hg, dag', c: 'kL, hL, daL', correct: 'a', supportTable: 'none' },
+          { id: 'q4', text: 'Cuáles son múltiplos de unidad de masa…', a: 'km, hm, dam', b: 'kg, hg, dag', c: 'kL, hL, daL', correct: 'b', supportTable: 'none' },
+          { id: 'q5', text: 'Cuáles son las unidades de los múltiplos de los prefijos del SI…', a: 'Eg, pm, ns, µm', b: 'p, n, µ, m', c: 'E, P, T, G, M, k', correct: 'c', supportTable: 'none' },
+          { id: 'q6', text: 'Cuáles son las unidades de los submúltiplos de los prefijos del SI…', a: 'Eg, pm, ns, µm', b: 'p, n, µ, m', c: 'E, P, T, G, M, k', correct: 'b', supportTable: 'none' },
+          { id: 'q7', text: 'Es un instrumento que se usa para medir longitudes…', a: 'Flexómetro', b: 'Cronómetro', c: 'Báscula', correct: 'a', supportTable: 'none' },
+          { id: 'q8', text: 'Es un elemento común a todos los instrumentos de medición: flexómetro, báscula, cronómetro, termómetro, dinamómetro y velocímetro…', a: 'Las unidades básicas del SI', b: 'Los prefijos del SI', c: 'La escala', correct: 'c', supportTable: 'none' },
+          { id: 'q9', text: 'Convertir 25 dam a cm…', a: '25 000 cm', b: '25 500 cm', c: '26 000 cm', correct: 'a', supportTable: 'metric' },
+          { id: 'q10', text: 'El diámetro aproximado de la Tierra es de 12 740 000 m, ¿Cómo se expresa mediante un prefijo del SI?', a: '12.74 x 10⁹ = 12.74 Gm', b: '12.74 x 10⁶ = 12.74 Mm', c: '12.74 x 10¹² = 12.74 Tm', correct: 'b', supportTable: 'prefixes' }
+        ]
+      };
+    }
+
+    function getBlankExam() {
+      const base = getNov2026Exam();
+      base.title = 'EXAMEN DE ________';
+      base.questions = [
+        { id: 'q_' + Date.now(), text: '', a: '', b: '', c: '', correct: 'a', supportTable: 'none' }
+      ];
+      return base;
+    }
+
+    function loadAllData() {
+      try {
+        const savedPlan = localStorage.getItem(STORAGE_PLAN_KEY);
+        planData = savedPlan ? JSON.parse(savedPlan) : getNov2026Example();
+      } catch (e) {
+        planData = getNov2026Example();
+      }
+      try {
+        const savedExam = localStorage.getItem(STORAGE_EXAM_KEY);
+        examData = savedExam ? JSON.parse(savedExam) : getNov2026Exam();
+      } catch (e) {
+        examData = getNov2026Exam();
+      }
+      try {
+        const savedLogos = localStorage.getItem(STORAGE_LOGOS_KEY);
+        if (savedLogos) logos = JSON.parse(savedLogos);
+      } catch (e) {
+        logos = { left: null, right: null };
+      }
+    }
+
+    function persistExam() {
+      try {
+        localStorage.setItem(STORAGE_EXAM_KEY, JSON.stringify(examData));
+      } catch (e) {
+        console.error('Error al guardar examen:', e);
+      }
+    }
+
+    let saveTimer = null;
+    function persistPlan() {
+      try {
+        localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(planData));
+        const el = document.getElementById('autosave-status');
+        if (el) {
+          el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse"></span> Guardando...`;
+          clearTimeout(saveTimer);
+          saveTimer = setTimeout(() => {
+            el.innerHTML = `<span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Guardado automático`;
+          }, 400);
+        }
+      } catch (e) {
+        console.error('Error al guardar:', e);
+      }
+    }
+
+    function persistLogos() {
+      try {
+        localStorage.setItem(STORAGE_LOGOS_KEY, JSON.stringify(logos));
+      } catch (e) {
+        showToast('La imagen es muy pesada para guardarla en el navegador.', 'error');
+      }
+    }
+
+    /* ==========================================================
+       4. NAVEGACIÓN Y ACTUALIZACIÓN DE CAMPOS
+       ========================================================== */
+    function switchTab(tabName) {
+      activeTab = tabName;
+      document.querySelectorAll('.tab-panel').forEach(el => el.classList.add('hidden'));
+      const target = tabName === 'preview' ? document.getElementById('preview-section') : document.getElementById(`tab-${tabName}`);
+      if (target) target.classList.remove('hidden');
+
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        if (btn.dataset.tab === tabName) {
+          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400 bg-indigo-50/40 dark:bg-indigo-500/10 whitespace-nowrap transition';
+        } else {
+          btn.className = 'nav-tab flex items-center gap-2 px-4 py-2.5 text-xs sm:text-sm font-semibold border-b-2 border-transparent text-slate-500 dark:text-slate-400 hover:text-slate-800 dark:hover:text-slate-200 whitespace-nowrap transition';
+        }
+      });
+
+      if (tabName === 'preview') {
+        renderOfficialPreview();
+      }
+      if (tabName === 'exam') {
+        renderExamTab();
+      }
+      lucide.createIcons();
+    }
+
+    function updateField(key, value) {
+      planData[key] = value;
+      persistPlan();
+    }
+
+    function toggleArrayItem(key, item) {
+      const arr = planData[key];
+      const idx = arr.indexOf(item);
+      if (idx > -1) arr.splice(idx, 1);
+      else arr.push(item);
+      persistPlan();
+      renderGeneralTab();
+    }
+
+    function handleLogoUpload(side, event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        logos[side] = e.target.result;
+        persistLogos();
+        renderLogosPreview();
+        showToast(`Logotipo ${side === 'left' ? 'izquierdo' : 'derecho'} actualizado`, 'success');
+      };
+      reader.readAsDataURL(file);
+      event.target.value = '';
+    }
+
+    function resetLogo(side) {
+      logos[side] = null;
+      persistLogos();
+      renderLogosPreview();
+      showToast('Insignia predeterminada restaurada', 'info');
+    }
+
+    /* ==========================================================
+       5. GESTIÓN DE SEMANAS Y SESIONES
+       ========================================================== */
+    function addWeek() {
+      planData.weeks.push(createEmptyWeek('L1'));
+      persistPlan();
+      renderWeeksTab();
+      showToast('Nueva semana agregada', 'success');
+    }
+
+    function duplicateWeek(idx) {
+      const copy = JSON.parse(JSON.stringify(planData.weeks[idx]));
+      copy.id = 'w_' + Date.now();
+      planData.weeks.splice(idx + 1, 0, copy);
+      persistPlan();
+      renderWeeksTab();
+      showToast('Semana duplicada', 'success');
+    }
+
+    function deleteWeek(idx) {
+      if (planData.weeks.length <= 1) {
+        showToast('Debe haber al menos una semana en la planeación.', 'warning');
+        return;
+      }
+      openModal('Eliminar semana', `¿Deseas eliminar la Semana ${idx + 1}?`, () => {
+        planData.weeks.splice(idx, 1);
+        persistPlan();
+        renderWeeksTab();
+        showToast('Semana eliminada', 'info');
+      });
+    }
+
+    function applyCatalogToWeek(weekIdx, catalogId) {
+      const item = BOOK_CATALOG.find(c => c.id === catalogId);
+      if (!item) return;
+      const w = planData.weeks[weekIdx];
+      w.catalogId = item.id;
+      w.unitTitle = item.unit;
+      w.lessonTitle = item.lesson;
+      w.content = item.content;
+      w.sessions.forEach(s => {
+        s.book = `Trabajar en:\nLibreta de apuntes\n${item.book}\nPáginas ${item.pages}`;
+      });
+      persistPlan();
+      renderWeeksTab();
+      showToast(`Semana ${weekIdx + 1} vinculada a ${item.lesson}`, 'info');
+    }
+
+    function updateWeekField(weekIdx, field, value) {
+      planData.weeks[weekIdx][field] = value;
+      persistPlan();
+    }
+
+    function updateSessionField(weekIdx, sessIdx, field, value) {
+      planData.weeks[weekIdx].sessions[sessIdx][field] = value;
+      persistPlan();
+    }
+
+    function updateSignature(idx, field, value) {
+      planData.signatures[idx][field] = value;
+      persistPlan();
+    }
+
+    /* ==========================================================
+       6. RENDERIZADO DE PESTAÑAS
+       ========================================================== */
+    function renderAll() {
+      renderLogosPreview();
+      renderGeneralTab();
+      renderWeeksTab();
+      renderClosingTab();
+      renderExamTab();
+      if (activeTab === 'preview') renderOfficialPreview();
+      lucide.createIcons();
+    }
+
+    function renderLogosPreview() {
+      const leftBox = document.getElementById('preview-logo-left');
+      const rightBox = document.getElementById('preview-logo-right');
+      leftBox.innerHTML = logos.left
+        ? `<img src="${logos.left}" alt="Logo Izquierdo" class="max-h-full max-w-full object-contain" />`
+        : DEFAULT_LOGO_LEFT_SVG;
+      rightBox.innerHTML = logos.right
+        ? `<img src="${logos.right}" alt="Logo Derecho" class="max-h-full max-w-full object-contain" />`
+        : DEFAULT_LOGO_RIGHT_SVG;
+    }
+
+    function renderGeneralTab() {
+      document.getElementById('field-headerLines').value = planData.headerLines || '';
+      document.getElementById('field-school').value = planData.school || '';
+      document.getElementById('field-trimester').value = planData.trimester || 'Segundo';
+      document.getElementById('field-phase').value = planData.phase || '6';
+      document.getElementById('field-groups').value = planData.groups || '';
+      document.getElementById('field-teacher').value = planData.teacher || '';
+      document.getElementById('field-temporality').value = planData.temporality || '';
+      document.getElementById('field-discipline').value = planData.discipline || '';
+      document.getElementById('field-projectName').value = planData.projectName || '';
+      document.getElementById('field-purpose').value = planData.purpose || '';
+      document.getElementById('field-problemDesc').value = planData.problemDesc || '';
+
+      document.getElementById('scenarios-container').innerHTML = SCENARIOS_LIST.map(sc => {
+        const active = planData.scenarios.includes(sc);
+        return `
+          <button type="button" onclick="toggleArrayItem('scenarios', '${sc}')" class="px-3.5 py-1.5 rounded-xl text-xs font-semibold border transition flex items-center gap-1.5 ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+          }">
+            <span class="font-mono text-[11px] font-bold">${active ? '[xx]' : '[  ]'}</span>
+            ${sc}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('axes-container').innerHTML = AXES_LIST.map(ax => {
+        const active = planData.axes.includes(ax);
+        return `
+          <button type="button" onclick="toggleArrayItem('axes', '${ax}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1.5 ${
+            active
+              ? 'bg-emerald-600 text-white border-emerald-600 shadow-xs'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-emerald-400'
+          }">
+            <span class="font-mono text-[11px] font-bold">${active ? '[xx]' : '[  ]'}</span>
+            ${ax}
+          </button>
+        `;
+      }).join('');
+
+      document.getElementById('fields-container').innerHTML = FIELDS_LIST.map(fld => {
+        const active = planData.fields.includes(fld);
+        return `
+          <button type="button" onclick="toggleArrayItem('fields', '${fld}')" class="px-3 py-1.5 rounded-xl text-xs font-medium border transition flex items-center gap-1.5 ${
+            active
+              ? 'bg-indigo-600 text-white border-indigo-600 shadow-xs'
+              : 'bg-slate-50 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border-slate-200 dark:border-slate-700 hover:border-indigo-400'
+          }">
+            <span class="font-mono text-[11px] font-bold">${active ? '[xx]' : '[  ]'}</span>
+            ${fld}
+          </button>
+        `;
+      }).join('');
+    }
+
+    function renderWeeksTab() {
+      const container = document.getElementById('weeks-list');
+      container.innerHTML = planData.weeks.map((w, wIdx) => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800 overflow-hidden shadow-xs">
+          <!-- Cabecera de Semana -->
+          <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-800/70 border-b border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+            <div class="flex items-center gap-2.5">
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-display font-bold text-xs">SEMANA ${wIdx + 1}</span>
+              <span class="text-xs font-semibold text-slate-600 dark:text-slate-300">${escapeHtml(w.dates || 'Sin fechas')}</span>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+              <!-- Selector rápido del catálogo -->
+              <select onchange="applyCatalogToWeek(${wIdx}, this.value)" class="max-w-xs px-3 py-1.5 rounded-xl text-xs font-medium bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">
+                <option value="">⚡ Autocompletar desde libro...</option>
+                ${BOOK_CATALOG.map(c => `<option value="${c.id}" ${w.catalogId === c.id ? 'selected' : ''}>${c.lesson} (p. ${c.pages})</option>`).join('')}
+              </select>
+
+              <button onclick="duplicateWeek(${wIdx})" class="p-1.5 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-white dark:hover:bg-slate-800 transition" title="Duplicar semana">
+                <i data-lucide="copy" class="w-4 h-4"></i>
+              </button>
+              <button onclick="deleteWeek(${wIdx})" class="p-1.5 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-white dark:hover:bg-slate-800 transition" title="Eliminar semana">
+                <i data-lucide="trash-2" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Cuerpo de Semana -->
+          <div class="p-5 space-y-5">
+            <!-- Datos de la columna SEMANA -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3 p-4 rounded-xl bg-indigo-50/40 dark:bg-indigo-950/20 border border-indigo-100 dark:border-indigo-900/40">
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Periodo / Unidad</label>
+                <input type="text" value="${escapeHtml(w.unitTitle)}" oninput="updateWeekField(${wIdx}, 'unitTitle', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Lección</label>
+                <input type="text" value="${escapeHtml(w.lessonTitle)}" oninput="updateWeekField(${wIdx}, 'lessonTitle', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+              <div class="lg:col-span-2">
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Contenido</label>
+                <input type="text" value="${escapeHtml(w.content)}" oninput="updateWeekField(${wIdx}, 'content', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Fechas de la semana</label>
+                <input type="text" value="${escapeHtml(w.dates)}" oninput="updateWeekField(${wIdx}, 'dates', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+              <div>
+                <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">Horas a la semana</label>
+                <input type="text" value="${escapeHtml(w.hours)}" oninput="updateWeekField(${wIdx}, 'hours', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+            </div>
+
+            <!-- 3 Bloques de Sesiones (1-2, 3-4, 5-6) -->
+            <div class="space-y-4">
+              ${w.sessions.map((s, sIdx) => `
+                <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-800/30 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <span class="px-2.5 py-0.5 rounded-md bg-slate-900 dark:bg-indigo-600 text-white text-[11px] font-bold tracking-wide">${s.label}</span>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-3 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-bold text-indigo-600 dark:text-indigo-400 mb-1">INICIO</label>
+                      <textarea rows="3" oninput="updateSessionField(${wIdx}, ${sIdx}, 'inicio', this.value)" class="w-full px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">${escapeHtml(s.inicio)}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 mb-1">DESARROLLO</label>
+                      <textarea rows="3" oninput="updateSessionField(${wIdx}, ${sIdx}, 'desarrollo', this.value)" class="w-full px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">${escapeHtml(s.desarrollo)}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-amber-600 dark:text-amber-400 mb-1">CIERRE</label>
+                      <textarea rows="3" oninput="updateSessionField(${wIdx}, ${sIdx}, 'cierre', this.value)" class="w-full px-3 py-2 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">${escapeHtml(s.cierre)}</textarea>
+                    </div>
+                  </div>
+                  <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">LIBRO A TRABAJAR</label>
+                      <textarea rows="2" oninput="updateSessionField(${wIdx}, ${sIdx}, 'book', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">${escapeHtml(s.book)}</textarea>
+                    </div>
+                    <div>
+                      <label class="block text-[11px] font-bold text-slate-600 dark:text-slate-300 mb-1">EVALUACIÓN FORMATIVA</label>
+                      <textarea rows="2" oninput="updateSessionField(${wIdx}, ${sIdx}, 'eval', this.value)" class="w-full px-3 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none">${escapeHtml(s.eval)}</textarea>
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `).join('');
+      lucide.createIcons();
+    }
+
+    function renderClosingTab() {
+      document.getElementById('field-observations').value = planData.observations || '';
+      document.getElementById('field-materialsFooter').value = planData.materialsFooter || '';
+
+      document.getElementById('signatures-grid').innerHTML = planData.signatures.map((sig, idx) => `
+        <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 space-y-2">
+          <label class="block text-[10px] font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Firma ${idx + 1}</label>
+          <input type="text" value="${escapeHtml(sig.role)}" oninput="updateSignature(${idx}, 'role', this.value)" placeholder="Cargo..." class="w-full px-2.5 py-1.5 rounded-lg text-xs font-bold bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+          <input type="text" value="${escapeHtml(sig.name)}" oninput="updateSignature(${idx}, 'name', this.value)" placeholder="Nombre completo..." class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+        </div>
+      `).join('');
+    }
+
+    /* ==========================================================
+       7. VISTA PREVIA OFICIAL EXACTA (HTML REUTILIZABLE PARA PDF Y WORD)
+       ========================================================== */
+    function buildOfficialHTML() {
+      const leftLogoHtml = logos.left
+        ? `<img src="${logos.left}" width="72" style="max-height:82px; width:auto; object-fit:contain;" />`
+        : DEFAULT_LOGO_LEFT_SVG;
+      const rightLogoHtml = logos.right
+        ? `<img src="${logos.right}" width="150" style="max-height:60px; width:auto; object-fit:contain;" />`
+        : DEFAULT_LOGO_RIGHT_SVG;
+
+      const headerHtml = escapeHtml(planData.headerLines || '').replace(/\n/g, '<br/>');
+      const mark = (arr, val) => arr.includes(val) ? '<strong>xx</strong>' : '&nbsp;';
+
+      const weeksRowsHtml = planData.weeks.map(w => {
+        const weekCell = `
+          <td rowspan="3" style="border:1px solid #000; padding:6px; width:19%; vertical-align:top; background:#f8fafc;">
+            <div style="font-weight:bold; text-transform:uppercase; margin-bottom:4px;">${escapeHtml(w.unitTitle)}</div>
+            <div style="font-weight:bold; margin-bottom:4px;">${escapeHtml(w.lessonTitle)}</div>
+            <div style="margin-bottom:6px;"><strong>CONTENIDO:</strong> ${escapeHtml(w.content)}</div>
+            <div style="font-weight:bold; margin-bottom:4px;">${escapeHtml(w.dates)}</div>
+            <div style="font-weight:bold; color:#1e3a8a;">${escapeHtml(w.hours)}</div>
+          </td>
+        `;
+        return w.sessions.map((s, sIdx) => `
+          <tr>
+            ${sIdx === 0 ? weekCell : ''}
+            <td style="border:1px solid #000; padding:6px; width:47%; vertical-align:top;">
+              <div style="font-weight:bold; text-decoration:underline; margin-bottom:4px;">${escapeHtml(s.label)}:</div>
+              <div style="margin-bottom:4px;"><strong>INICIO:</strong><br/>${nl2br(s.inicio)}</div>
+              <div style="margin-bottom:4px;"><strong>DESARROLLO:</strong><br/>${nl2br(s.desarrollo)}</div>
+              <div><strong>CIERRE:</strong><br/>${nl2br(s.cierre)}</div>
+            </td>
+            <td style="border:1px solid #000; padding:6px; width:18%; vertical-align:top;">
+              ${nl2br(s.book)}
+            </td>
+            <td style="border:1px solid #000; padding:6px; width:16%; vertical-align:top;">
+              ${nl2br(s.eval)}
+            </td>
+          </tr>
+        `).join('');
+      }).join('');
+
+      return `
+        <!-- Encabezado con logos -->
+        <table style="width:100%; border-collapse:collapse; margin-bottom:8px;">
+          <tr>
+            <td style="width:18%; text-align:center; vertical-align:middle; border:none;">${leftLogoHtml}</td>
+            <td style="width:60%; text-align:center; vertical-align:middle; border:none; font-size:9.5px; font-weight:bold; line-height:1.35;">
+              ${headerHtml}
+            </td>
+            <td style="width:22%; text-align:center; vertical-align:middle; border:none;">${rightLogoHtml}</td>
+          </tr>
+        </table>
+
+        <!-- Tabla de Datos Generales -->
+        <table class="official-table" style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:6px;">
+          <tr>
+            <td colspan="4" style="border:1px solid #000; padding:4px 6px;"><strong>Escuela:</strong> ${escapeHtml(planData.school)}</td>
+            <td colspan="2" style="border:1px solid #000; padding:4px 6px;"><strong>Trimestre:</strong> ${escapeHtml(planData.trimester)}</td>
+            <td colspan="2" style="border:1px solid #000; padding:4px 6px;"><strong>Fase:</strong> ${escapeHtml(planData.phase)}</td>
+            <td colspan="4" style="border:1px solid #000; padding:4px 6px;"><strong>Grados y grupos:</strong> ${escapeHtml(planData.groups)}</td>
+          </tr>
+          <tr>
+            <td colspan="4" style="border:1px solid #000; padding:4px 6px;"><strong>Profesor:</strong> ${escapeHtml(planData.teacher)}</td>
+            <td colspan="5" style="border:1px solid #000; padding:4px 6px;"><strong>Temporalidad del proyecto:</strong> ${escapeHtml(planData.temporality)}</td>
+            <td colspan="3" style="border:1px solid #000; padding:4px 6px;"><strong>Disciplina:</strong> ${escapeHtml(planData.discipline)}</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="official-label" style="border:1px solid #000; padding:4px 6px; background:#f1f5f9;"><strong>Nombre del proyecto</strong></td>
+            <td colspan="4" style="border:1px solid #000; padding:4px 6px; font-weight:bold;">${escapeHtml(planData.projectName)}</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center;">Comunitario</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center; width:28px;">${mark(planData.scenarios, 'Comunitario')}</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center;">Escolar</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center; width:28px;">${mark(planData.scenarios, 'Escolar')}</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center;">Aula</td>
+            <td style="border:1px solid #000; padding:4px; text-align:center; width:28px;">${mark(planData.scenarios, 'Aula')}</td>
+          </tr>
+          <tr>
+            <td colspan="2" class="official-label" style="border:1px solid #000; padding:4px 6px; background:#f1f5f9;"><strong>Propósito</strong></td>
+            <td colspan="10" style="border:1px solid #000; padding:4px 6px; text-align:justify;">${nl2br(planData.purpose)}</td>
+          </tr>
+        </table>
+
+        <!-- Tabla de Ejes Articuladores -->
+        <table class="official-table" style="width:100%; border-collapse:collapse; font-size:9.5px; margin-bottom:6px;">
+          <tr>
+            <td class="official-label" style="border:1px solid #000; padding:4px; background:#f1f5f9; width:13%; text-align:center;"><strong>EJES ARTICULADORES</strong></td>
+            ${AXES_LIST.map(ax => `
+              <td style="border:1px solid #000; padding:3px; text-align:center; width:3%;">${mark(planData.axes, ax)}</td>
+              <td style="border:1px solid #000; padding:3px; text-align:center; font-size:8.5px;">${ax}</td>
+            `).join('')}
+          </tr>
+        </table>
+
+        <!-- Situación-problema y Campos Formativos -->
+        <table class="official-table" style="width:100%; border-collapse:collapse; font-size:10px; margin-bottom:8px;">
+          <tr>
+            <td style="border:1px solid #000; padding:4px 6px; background:#f1f5f9; width:16%;"><strong>Descripción Situación - problema</strong></td>
+            <td colspan="8" style="border:1px solid #000; padding:4px 6px; text-align:justify;">${nl2br(planData.problemDesc)}</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #000; padding:4px 6px; background:#f1f5f9;"><strong>Campos formativos</strong></td>
+            ${FIELDS_LIST.map(f => `
+              <td style="border:1px solid #000; padding:4px; text-align:center; width:3.5%;">${mark(planData.fields, f)}</td>
+              <td style="border:1px solid #000; padding:4px; text-align:center; font-size:9.5px;">${f}</td>
+            `).join('')}
+          </tr>
+        </table>
+
+        <!-- Tabla Principal de Semanas (4 Columnas) -->
+        <table class="official-table" style="width:100%; border-collapse:collapse; font-size:9.5px; margin-bottom:6px;">
+          <thead>
+            <tr>
+              <th style="border:1px solid #000; padding:5px; background:#e2e8f0; width:19%;">SEMANA</th>
+              <th style="border:1px solid #000; padding:5px; background:#e2e8f0; width:47%;">ACTIVIDADES A DESARROLLAR</th>
+              <th style="border:1px solid #000; padding:5px; background:#e2e8f0; width:18%;">LIBRO A TRABAJAR</th>
+              <th style="border:1px solid #000; padding:5px; background:#e2e8f0; width:16%;">EVALUACIÓN FORMATIVA</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${weeksRowsHtml}
+            <tr>
+              <td style="border:1px solid #000; padding:5px; background:#f1f5f9; font-weight:bold;">OBSERVACIONES</td>
+              <td colspan="3" style="border:1px solid #000; padding:5px;">${nl2br(planData.observations)}</td>
+            </tr>
+            <tr>
+              <td colspan="4" style="border:1px solid #000; padding:5px; background:#e2e8f0; font-weight:bold; text-align:center;">MATERIALES DIDÁCTICOS</td>
+            </tr>
+            <tr>
+              <td colspan="4" style="border:1px solid #000; padding:5px; text-align:center;">${nl2br(planData.materialsFooter)}</td>
+            </tr>
+          </tbody>
+        </table>
+
+        <!-- Bloque de 5 Firmas Institucionales -->
+        <table class="print-avoid-break" style="width:100%; border-collapse:collapse; margin-top:26px; font-size:9.5px; text-align:center;">
+          <tr>
+            ${planData.signatures.map(sig => `
+              <td style="width:20%; padding:4px 6px; vertical-align:top; border:none;">
+                <div style="font-weight:bold; margin-bottom:28px;">${escapeHtml(sig.role)}</div>
+                <div style="border-top:1px solid #000; padding-top:4px;">${escapeHtml(sig.name) || '&nbsp;'}</div>
+              </td>
+            `).join('')}
+          </tr>
+        </table>
+      `;
+    }
+
+    function renderOfficialPreview() {
+      document.getElementById('official-print-area').innerHTML = buildOfficialHTML();
+    }
+
+    /* ==========================================================
+       7B. LÓGICA Y VISTA PREVIA DEL GENERADOR DE EXÁMENES
+       ========================================================== */
+    function updateExamField(key, value) {
+      examData[key] = value;
+      persistExam();
+      renderExamPreview();
+    }
+
+    function toggleAnswerKey(checked) {
+      showExamAnswerKey = checked;
+      renderExamPreview();
+    }
+
+    function addExamQuestion() {
+      examData.questions.push({
+        id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        text: '',
+        a: '',
+        b: '',
+        c: '',
+        correct: 'a',
+        supportTable: 'none'
+      });
+      persistExam();
+      renderExamTab();
+      showToast('Nuevo reactivo agregado', 'success');
+    }
+
+    function insertSuggestedQuestion(unitKey) {
+      const bank = SUGGESTED_QUESTIONS[unitKey];
+      if (!bank || !bank.length) return;
+      const pick = bank[Math.floor(Math.random() * bank.length)];
+      examData.questions.push({
+        id: 'q_' + Date.now() + '_' + Math.random().toString(36).slice(2, 5),
+        ...pick
+      });
+      persistExam();
+      renderExamTab();
+      showToast(`Reactivo sugerido de ${unitKey} insertado`, 'success');
+    }
+
+    function updateExamQuestion(idx, field, value) {
+      examData.questions[idx][field] = value;
+      persistExam();
+      renderExamPreview();
+    }
+
+    function moveExamQuestion(idx, dir) {
+      const target = idx + dir;
+      if (target < 0 || target >= examData.questions.length) return;
+      const temp = examData.questions[idx];
+      examData.questions[idx] = examData.questions[target];
+      examData.questions[target] = temp;
+      persistExam();
+      renderExamTab();
+    }
+
+    function deleteExamQuestion(idx) {
+      if (examData.questions.length <= 1) {
+        showToast('El examen debe tener al menos un reactivo.', 'warning');
+        return;
+      }
+      examData.questions.splice(idx, 1);
+      persistExam();
+      renderExamTab();
+      showToast('Reactivo eliminado', 'info');
+    }
+
+    function requestNewExam() {
+      openModal('Nuevo examen en blanco', 'Se limpiarán los reactivos actuales del examen. ¿Continuar?', () => {
+        examData = getBlankExam();
+        persistExam();
+        renderExamTab();
+        showToast('Nuevo examen listo', 'success');
+      });
+    }
+
+    function requestLoadNov2026Exam() {
+      openModal('Cargar Examen Noviembre 2026', 'Esto cargará los 10 reactivos oficiales del Examen de Noviembre 2026. ¿Continuar?', () => {
+        examData = getNov2026Exam();
+        persistExam();
+        renderExamTab();
+        showToast('Examen de Noviembre 2026 cargado', 'success');
+      });
+    }
+
+    function renderExamTab() {
+      if (!examData) return;
+      const setVal = (id, val) => { const el = document.getElementById(id); if (el) el.value = val || ''; };
+      setVal('exam-cycle', examData.cycle);
+      setVal('exam-school', examData.school);
+      setVal('exam-grade', examData.grade);
+      setVal('exam-title', examData.title);
+      setVal('exam-subject', examData.subject);
+      setVal('exam-teacher', examData.teacher);
+      setVal('exam-instructions', examData.instructions);
+
+      const countEl = document.getElementById('exam-q-count');
+      if (countEl) countEl.textContent = examData.questions.length;
+
+      const editor = document.getElementById('exam-questions-editor');
+      if (editor) {
+        editor.innerHTML = examData.questions.map((q, idx) => `
+          <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40 space-y-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="px-2.5 py-0.5 rounded-md bg-slate-900 dark:bg-indigo-600 text-white text-[11px] font-bold">REACTIVO ${idx + 1}</span>
+              <div class="flex flex-wrap items-center gap-1.5">
+                <select onchange="updateExamQuestion(${idx}, 'supportTable', this.value)" class="px-2.5 py-1 rounded-lg text-[11px] font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:outline-none">
+                  <option value="none" ${q.supportTable === 'none' ? 'selected' : ''}>Sin tabla de apoyo</option>
+                  <option value="metric" ${q.supportTable === 'metric' ? 'selected' : ''}>Tabla: Escala Métrica (km a mm)</option>
+                  <option value="prefixes" ${q.supportTable === 'prefixes' ? 'selected' : ''}>Tabla: Prefijos del SI (exa a femto)</option>
+                  <option value="workspace" ${q.supportTable === 'workspace' ? 'selected' : ''}>Espacio para operaciones</option>
+                </select>
+                <select onchange="updateExamQuestion(${idx}, 'correct', this.value)" class="px-2.5 py-1 rounded-lg text-[11px] font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 focus:outline-none" title="Respuesta correcta">
+                  <option value="a" ${q.correct === 'a' ? 'selected' : ''}>Correcta: a)</option>
+                  <option value="b" ${q.correct === 'b' ? 'selected' : ''}>Correcta: b)</option>
+                  <option value="c" ${q.correct === 'c' ? 'selected' : ''}>Correcta: c)</option>
+                </select>
+                <button onclick="moveExamQuestion(${idx}, -1)" class="p-1 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-white dark:hover:bg-slate-800 transition" title="Subir"><i data-lucide="arrow-up" class="w-3.5 h-3.5"></i></button>
+                <button onclick="moveExamQuestion(${idx}, 1)" class="p-1 rounded-lg text-slate-500 hover:text-indigo-600 hover:bg-white dark:hover:bg-slate-800 transition" title="Bajar"><i data-lucide="arrow-down" class="w-3.5 h-3.5"></i></button>
+                <button onclick="deleteExamQuestion(${idx})" class="p-1 rounded-lg text-slate-500 hover:text-rose-600 hover:bg-white dark:hover:bg-slate-800 transition" title="Eliminar"><i data-lucide="trash-2" class="w-3.5 h-3.5"></i></button>
+              </div>
+            </div>
+            <div>
+              <input type="text" value="${escapeHtml(q.text)}" oninput="updateExamQuestion(${idx}, 'text', this.value)" placeholder="Escribe el enunciado de la pregunta..." class="w-full px-3 py-2 rounded-lg text-xs font-medium bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-500">a).-</span>
+                <input type="text" value="${escapeHtml(q.a)}" oninput="updateExamQuestion(${idx}, 'a', this.value)" placeholder="Opción a" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-500">b).-</span>
+                <input type="text" value="${escapeHtml(q.b)}" oninput="updateExamQuestion(${idx}, 'b', this.value)" placeholder="Opción b" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+              <div class="flex items-center gap-1.5">
+                <span class="text-xs font-bold text-slate-500">c).-</span>
+                <input type="text" value="${escapeHtml(q.c)}" oninput="updateExamQuestion(${idx}, 'c', this.value)" placeholder="Opción c" class="w-full px-2.5 py-1.5 rounded-lg text-xs bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 focus:border-indigo-500 focus:outline-none" />
+              </div>
+            </div>
+          </div>
+        `).join('');
+      }
+      renderExamPreview();
+      lucide.createIcons();
+    }
+
+    function buildSupportTableHTML(type) {
+      if (type === 'metric') {
+        return `
+          <table style="width:75%; border-collapse:collapse; margin:6px auto; font-size:10px; text-align:center;">
+            <tr>
+              ${['km', 'hm', 'dam', 'm', 'dm', 'cm', 'mm'].map(u => `<td style="border:1px solid #000; padding:4px 6px; font-weight:bold; background:#f8fafc;">${u}</td>`).join('')}
+            </tr>
+          </table>
+        `;
+      }
+      if (type === 'prefixes') {
+        const names = ['exa-', 'peta-', 'tera-', 'giga-', 'mega-', 'kilo-', 'unidad', 'mili-', 'micro-', 'nano-', 'pico-', 'femto-'];
+        const syms = ['E', 'P', 'T', 'G', 'M', 'k', '', 'm', 'µ', 'n', 'p', 'f'];
+        const vals = ['10<sup>18</sup>', '10<sup>15</sup>', '10<sup>12</sup>', '10<sup>9</sup>', '10<sup>6</sup>', '10<sup>3</sup>', '1', '10<sup>-3</sup>', '10<sup>-6</sup>', '10<sup>-9</sup>', '10<sup>-12</sup>', '10<sup>-15</sup>'];
+        return `
+          <table style="width:100%; border-collapse:collapse; margin:6px 0; font-size:9px; text-align:center;">
+            <tr>
+              <td style="border:1px solid #000; padding:3px; font-weight:bold; background:#f1f5f9;">Nombre</td>
+              ${names.map(n => `<td style="border:1px solid #000; padding:3px;">${n}</td>`).join('')}
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:3px; font-weight:bold; background:#f1f5f9;">Símbolo</td>
+              ${syms.map(s => `<td style="border:1px solid #000; padding:3px; font-weight:bold;">${s || '&nbsp;'}</td>`).join('')}
+            </tr>
+            <tr>
+              <td style="border:1px solid #000; padding:3px; font-weight:bold; background:#f1f5f9;">Valor</td>
+              ${vals.map(v => `<td style="border:1px solid #000; padding:3px;">${v}</td>`).join('')}
+            </tr>
+          </table>
+        `;
+      }
+      if (type === 'workspace') {
+        return `<div style="border:1px dashed #64748b; height:52px; margin:6px 0; padding:4px; font-size:9px; color:#64748b;">Espacio para operaciones / procedimiento:</div>`;
+      }
+      return '';
+    }
+
+    function buildExamHTML() {
+      // En el examen: SEG a la izquierda, Escudo IEZ a la derecha
+      const segLogoHtml = logos.right
+        ? `<img src="${logos.right}" width="145" style="max-height:60px; width:auto; object-fit:contain;" />`
+        : DEFAULT_LOGO_RIGHT_SVG;
+      const iezLogoHtml = logos.left
+        ? `<img src="${logos.left}" width="68" style="max-height:76px; width:auto; object-fit:contain;" />`
+        : DEFAULT_LOGO_LEFT_SVG;
+
+      const optStyle = (q, letter) => {
+        if (showExamAnswerKey && q.correct === letter) {
+          return 'background:#dcfce7; color:#166534; font-weight:bold; border-radius:4px; padding:2px 5px;';
+        }
+        return 'padding:2px 5px;';
+      };
+
+      const questionsHtml = examData.questions.map((q, idx) => `
+        <div class="print-avoid-break" style="margin-bottom:10px; font-size:11px; line-height:1.35;">
+          <div style="font-weight:600; margin-bottom:3px;">${idx + 1}.- ${escapeHtml(q.text)}</div>
+          ${buildSupportTableHTML(q.supportTable)}
+          <table style="width:100%; border-collapse:collapse; margin-top:2px; font-size:10.5px;">
+            <tr>
+              <td style="width:33.3%; border:none; vertical-align:top;"><span style="${optStyle(q, 'a')}">a).- ${escapeHtml(q.a)}</span></td>
+              <td style="width:33.3%; border:none; vertical-align:top;"><span style="${optStyle(q, 'b')}">b).- ${escapeHtml(q.b)}</span></td>
+              <td style="width:33.3%; border:none; vertical-align:top;"><span style="${optStyle(q, 'c')}">c).- ${escapeHtml(q.c)}</span></td>
+            </tr>
+          </table>
+        </div>
+      `).join('');
+
+      return `
+        <div style="text-align:center; font-size:10px; font-weight:bold; margin-bottom:4px;">GOBIERNO DEL ESTADO LIBRE Y SOBERANO DE GUERRERO</div>
+        <table style="width:100%; border-collapse:collapse; margin-bottom:8px;">
+          <tr>
+            <td style="width:24%; text-align:center; vertical-align:middle; border:none;">${segLogoHtml}</td>
+            <td style="width:54%; text-align:center; vertical-align:middle; border:none; font-size:10.5px; font-weight:bold; line-height:1.35;">
+              SECRETARÍA DE EDUCACIÓN<br/>
+              DEPARTAMENTO DE SECUNDARIAS GENERALES<br/>
+              ${escapeHtml(examData.cycle)}<br/>
+              ${escapeHtml(examData.school)}<br/>
+              ${escapeHtml(examData.grade)}<br/>
+              <span style="font-size:12px; text-decoration:underline;">${escapeHtml(examData.title)}</span>
+              ${showExamAnswerKey ? '<div style="margin-top:3px; color:#15803d; font-size:10px;">[ CLAVE DE RESPUESTAS — DOCENTE ]</div>' : ''}
+            </td>
+            <td style="width:22%; text-align:center; vertical-align:middle; border:none;">${iezLogoHtml}</td>
+          </tr>
+        </table>
+
+        <!-- Tabla oficial de datos del alumno -->
+        <table class="official-table" style="width:100%; border-collapse:collapse; font-size:10.5px; margin-bottom:10px;">
+          <tr>
+            <td rowspan="2" style="border:1px solid #000; padding:6px; width:38%; vertical-align:middle; font-weight:bold;">EXAMEN DE: ${escapeHtml(examData.subject)}</td>
+            <td style="border:1px solid #000; padding:5px 6px; width:31%;"><strong>FECHA:</strong> _______________</td>
+            <td style="border:1px solid #000; padding:5px 6px; width:31%;"><strong>No. DE LISTA:</strong> __________</td>
+          </tr>
+          <tr>
+            <td style="border:1px solid #000; padding:5px 6px;"><strong>ACIERTOS:</strong> _____________</td>
+            <td style="border:1px solid #000; padding:5px 6px;"><strong>CALIFICACIÓN:</strong> _________</td>
+          </tr>
+          <tr>
+            <td colspan="3" style="border:1px solid #000; padding:5px 6px;"><strong>NOMBRE DEL MAESTRO:</strong> ${escapeHtml(examData.teacher)}</td>
+          </tr>
+          <tr>
+            <td colspan="3" style="border:1px solid #000; padding:6px;"><strong>NOMBRE DEL ALUMNO:</strong> ___________________________________________________________________</td>
+          </tr>
+        </table>
+
+        <div style="font-size:11px; font-weight:bold; margin-bottom:10px;">${escapeHtml(examData.instructions)}</div>
+
+        ${questionsHtml}
+      `;
+    }
+
+    function renderExamPreview() {
+      const container = document.getElementById('exam-print-area');
+      if (container) container.innerHTML = buildExamHTML();
+    }
+
+    function printExamPDF() {
+      renderExamPreview();
+      document.body.classList.add('printing-exam');
+      setTimeout(() => {
+        window.print();
+        document.body.classList.remove('printing-exam');
+      }, 150);
+    }
+
+    function exportExamToWord() {
+      const content = buildExamHTML();
+      const wordDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8">
+          <title>${escapeHtml(examData.title || 'Examen')}</title>
+          <style>
+            @page { size: letter portrait; margin: 1.2cm; }
+            body { font-family: Arial, Helvetica, sans-serif; color: #000000; }
+            table { border-collapse: collapse; width: 100%; }
+          </style>
+        </head>
+        <body>${content}</body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (examData.title || 'Examen_Fisica').replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.href = url;
+      a.download = `${safeName}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Examen en Word (.doc) descargado correctamente', 'success');
+    }
+
+    /* ==========================================================
+       8. EXPORTAR PDF, WORD (.DOC) Y RESPALDO JSON
+       ========================================================== */
+    function printPDF() {
+      document.body.classList.remove('printing-exam');
+      renderOfficialPreview();
+      const prevTab = activeTab;
+      document.getElementById('preview-section').classList.remove('hidden');
+      setTimeout(() => {
+        window.print();
+        if (prevTab !== 'preview') {
+          document.getElementById('preview-section').classList.add('hidden');
+        }
+      }, 150);
+    }
+
+    function exportToWord() {
+      const content = buildOfficialHTML();
+      const wordDoc = `
+        <html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'>
+        <head>
+          <meta charset="utf-8">
+          <title>Planeación Didáctica - ${escapeHtml(planData.projectName || 'Física')}</title>
+          <style>
+            @page { size: letter portrait; margin: 1.2cm; }
+            body { font-family: Arial, Helvetica, sans-serif; color: #000000; }
+            table { border-collapse: collapse; width: 100%; }
+          </style>
+        </head>
+        <body>${content}</body>
+        </html>
+      `;
+      const blob = new Blob(['\ufeff', wordDoc], { type: 'application/msword' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      const safeName = (planData.projectName || 'Planeacion_Fisica').replace(/[^a-zA-Z0-9_-]/g, '_');
+      a.href = url;
+      a.download = `Planeacion_${safeName}.doc`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Archivo Word (.doc) descargado correctamente', 'success');
+    }
+
+    function exportJSON() {
+      const payload = { planData, examData, logos };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `Respaldo_FisicaPlan_IEZ_${new Date().toISOString().slice(0, 10)}.json`;
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast('Respaldo JSON exportado', 'success');
+    }
+
+    function importJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = (e) => {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          if (parsed.planData) {
+            planData = parsed.planData;
+            if (parsed.examData) examData = parsed.examData;
+            if (parsed.logos) logos = parsed.logos;
+            persistPlan();
+            persistExam();
+            persistLogos();
+            renderAll();
+            showToast('Respaldo importado con éxito', 'success');
+          } else {
+            throw new Error('Formato no reconocido');
+          }
+        } catch (err) {
+          showToast('El archivo JSON no es válido.', 'error');
+        }
+        event.target.value = '';
+      };
+      reader.readAsText(file);
+    }
+
+    function requestNewPlan() {
+      openModal('Nueva planeación en blanco', 'Se limpiarán los campos actuales del proyecto y las semanas (tus datos escolares y firmas se conservan). ¿Continuar?', () => {
+        planData = getBlankPlan();
+        persistPlan();
+        renderAll();
+        switchTab('general');
+        showToast('Nueva planeación lista', 'success');
+      });
+    }
+
+    function requestLoadNov2026() {
+      openModal('Cargar Ejemplo Noviembre 2026', 'Esto cargará la planeación completa de ejemplo de Noviembre 2026 (4 semanas). ¿Deseas continuar?', () => {
+        planData = getNov2026Example();
+        persistPlan();
+        renderAll();
+        showToast('Ejemplo Noviembre 2026 cargado', 'success');
+      });
+    }
+
+    /* ==========================================================
+       9. UTILIDADES: MODAL, TOAST, TEMA Y ESCAPE
+       ========================================================== */
+    function openModal(title, msg, onConfirm) {
+      document.getElementById('modal-title').textContent = title;
+      document.getElementById('modal-msg').textContent = msg;
+      const m = document.getElementById('confirm-modal');
+      m.classList.remove('hidden');
+      m.classList.add('flex');
+      document.getElementById('modal-confirm-btn').onclick = () => {
+        closeModal();
+        onConfirm();
+      };
+    }
+
+    function closeModal() {
+      const m = document.getElementById('confirm-modal');
+      m.classList.add('hidden');
+      m.classList.remove('flex');
+    }
+
+    function showToast(msg, type = 'info') {
+      const colors = {
+        success: 'bg-emerald-600 text-white',
+        warning: 'bg-amber-500 text-white',
+        error: 'bg-rose-600 text-white',
+        info: 'bg-slate-900 dark:bg-indigo-600 text-white'
+      };
+      const t = document.createElement('div');
+      t.className = `pointer-events-auto px-4 py-2.5 rounded-xl text-xs font-semibold shadow-lg ${colors[type] || colors.info} transition-all duration-300 translate-y-2 opacity-0`;
+      t.textContent = msg;
+      document.getElementById('toast-container').appendChild(t);
+      requestAnimationFrame(() => t.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        t.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => t.remove(), 300);
+      }, 2600);
+    }
+
+    function initTheme() {
+      const saved = localStorage.getItem(STORAGE_THEME_KEY);
+      if (saved === 'dark') document.documentElement.classList.add('dark');
+      updateThemeIcon();
+    }
+
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle('dark');
+      localStorage.setItem(STORAGE_THEME_KEY, isDark ? 'dark' : 'light');
+      updateThemeIcon();
+    }
+
+    function updateThemeIcon() {
+      const isDark = document.documentElement.classList.contains('dark');
+      const icon = document.getElementById('theme-icon');
+      if (icon) {
+        icon.setAttribute('data-lucide', isDark ? 'sun' : 'moon');
+        lucide.createIcons();
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function nl2br(str) {
+      return escapeHtml(str).replace(/\n/g, '<br/>');
+    }
+
+    /* ==========================================================
+       INICIALIZACIÓN
+       ========================================================== */
+    window.addEventListener('DOMContentLoaded', () => {
+      initTheme();
+      loadAllData();
+      renderAll();
+      switchTab('general');
+    });
+  </script>
+</body>
+</html>
